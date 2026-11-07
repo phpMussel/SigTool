@@ -13,6 +13,8 @@ Versioning guidelines for SemVer can be found at: https://semver.org/
   (despite said documentation's location already being clearly identified in
   both the README file as well as the composer.json file).
 
+- [2026.11.08]: Added PHP 8.6 to workflows.
+
 === Version/Release 2.0.2 ===
 PATCH RELEASE.
 
