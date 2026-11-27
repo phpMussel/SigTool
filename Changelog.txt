@@ -15,6 +15,8 @@ Versioning guidelines for SemVer can be found at: https://semver.org/
 
 - [2026.11.08]: Added PHP 8.6 to workflows.
 
+- [2026.11.27]: Normalised casing for hex escapes.
+
 === Version/Release 2.0.2 ===
 PATCH RELEASE.
 

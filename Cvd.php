@@ -1,6 +1,6 @@
 <?php
 /**
- * Cvd handler (last modified: 2026.03.18).
+ * Cvd handler (last modified: 2026.11.27).
  * @link https://github.com/phpMussel/SigTool/blob/master/Cvd.php
  *
  * Adapted from phpMussel's TarHandler class.
@@ -137,7 +137,7 @@ class Cvd
      */
     public function EntryName(): string
     {
-        return \preg_replace('/[^\x20-\xff]/', '', \substr($this->Data, $this->Offset, 100));
+        return \preg_replace('/[^\x20-\xFF]/', '', \substr($this->Data, $this->Offset, 100));
     }
 
     /**

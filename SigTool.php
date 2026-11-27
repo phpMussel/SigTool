@@ -1,6 +1,6 @@
 <?php
 /**
- * SigTool v2.0.2 (last modified: 2026.03.20).
+ * SigTool v2.0.2 (last modified: 2026.11.27).
  * @link https://github.com/phpMussel/SigTool
  *
  * Generates signatures for phpMussel using main.cvd and daily.cvd from ClamAV.
