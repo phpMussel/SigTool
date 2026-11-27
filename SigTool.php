@@ -1,6 +1,6 @@
 <?php
 /**
- * SigTool v2.0.2 (last modified: 2026.11.27).
+ * SigTool v2.0.3 (last modified: 2026.11.27).
  * @link https://github.com/phpMussel/SigTool
  *
  * Generates signatures for phpMussel using main.cvd and daily.cvd from ClamAV.
@@ -20,12 +20,12 @@ class SigTool extends \Maikuolan\Common\YAML
      * @var string Script version.
      * @link https://github.com/phpMussel/SigTool/tags
      */
-    public const VERSION = '2.0.2';
+    public const VERSION = '2.0.3';
 
     /**
      * @var string Last modified date.
      */
-    public const MODIFIED = '2026.03.20';
+    public const MODIFIED = '2026.11.27';
 
     /**
      * @var int Safe file chunk size for when reading files.
@@ -111,6 +111,7 @@ class SigTool extends \Maikuolan\Common\YAML
                 ["\x2E", 'Ruby'],
                 ["\x2F", '(?:CFG|IN[IF])'],
                 ["\x30", 'CGI'],
+                ["\x31", 'VGA']
             ] as $Param) {
                 $Data = \preg_replace([
                     "~\x10\x10" . $Param[1] . '[-.]~i',
@@ -162,7 +163,7 @@ class SigTool extends \Maikuolan\Common\YAML
                 ["\x38", 'CyberBomb'],
                 ["\x39", 'Malvertisement'],
                 ["\x3D", 'Encrypted'],
-                ["\x3F", 'BadURL'],
+                ["\x3F", 'BadURL']
             ] as $Param) {
                 $Data = \preg_replace([
                     "~\x10" . $Param[1] . '[-.]~i',
