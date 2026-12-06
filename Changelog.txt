@@ -7,6 +7,9 @@ Versioning guidelines for SemVer can be found at: https://semver.org/
 
 === In development ===
 
+=== Version/Release 2.0.3 ===
+PATCH RELEASE.
+
 - [2026.04.27]: Renaming "_docs" to "docs" to help with certain kinds of
   external tooling which seem to be entirely unable to detect documentation if
   said documentation isn't stored in a directory named specifically as "docs"
@@ -20,6 +23,9 @@ Versioning guidelines for SemVer can be found at: https://semver.org/
 - [2026.11.27]: Synced with latest phpMussel shorthand values.
 
 - [2026.12.06]: Experimental fix for phpMussel/Signatures#1.
+
+Caleb M (Maikuolan),
+December 7, 2026.
 
 === Version/Release 2.0.2 ===
 PATCH RELEASE.
