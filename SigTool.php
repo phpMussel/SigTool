@@ -1,6 +1,6 @@
 <?php
 /**
- * SigTool v2.0.3 (last modified: 2026.11.27).
+ * SigTool v2.0.3 (last modified: 2026.12.06).
  * @link https://github.com/phpMussel/SigTool
  *
  * Generates signatures for phpMussel using main.cvd and daily.cvd from ClamAV.
@@ -25,7 +25,7 @@ class SigTool extends \Maikuolan\Common\YAML
     /**
      * @var string Last modified date.
      */
-    public const MODIFIED = '2026.11.27';
+    public const MODIFIED = '2026.12.06';
 
     /**
      * @var int Safe file chunk size for when reading files.
@@ -676,37 +676,19 @@ if (\strpos($RunMode, 'p') !== false) {
 
                 if (\preg_match('/[^a-f\d*]/i', $SigHex)) {
                     /** Convert from ClamAV's pattern syntax to PCRE syntax. */
-                    $SigHex = \preg_replace([
+                    $SigHex = \preg_replace_callback('~\{(\d+)\}~', function ($In) {
+                        return '.{' . ($In[1] * 2) . '}';
+                    }, \preg_replace([
                         '~^.*\{(?:-?\d{4,}|\d{4,}-)\}.*$~',
                         '~\{(\d+)-(?:\d{4,})?\}~',
                         '~\{(\d+)-(\d+)\}~',
-                        '~\{-(\d+)\}~',
-                        '~\{(\d+)\}~',
+                        '~\{-(\d+)\}~'
                     ], [
                         '',
                         '(?:..){\1,}',
                         '(?:..){\1,\2}',
-                        '(?:..){0,\1}',
-                        '(?:..){\1}',
-                    ], \str_replace([
-                        '*',
-                        '?',
-                        '{1}',
-                        '{0-1}',
-                        '{0-}',
-                        '{1-}',
-                        '(22|27)',
-                        '(27|22)',
-                    ], [
-                        '.*',
-                        '.',
-                        '.',
-                        '.?',
-                        '.*',
-                        '.+',
-                        '2[27]',
-                        '2[27]',
-                    ], $SigHex));
+                        '(?:..){0,\1}'
+                    ], \str_replace(['*', '?', '{1}', '{0-1}', '{0-}', '{1-}', '(22|27)', '(27|22)'], ['.*', '.', '.', '.?', '.*', '.+', '2[27]', '2[27]'], $SigHex)));
 
                     /** Possible character range. */
                     $CharRange = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
