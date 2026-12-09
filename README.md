@@ -1,5 +1,5 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](http://makeapullrequest.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://makeapullrequest.com/)
 
 ## SigTool.
 Generates signatures for **[phpMussel](https://github.com/phpMussel/phpMussel)** using `main.cvd` and `daily.cvd` from **[ClamAV](https://www.clamav.net/)**.
@@ -60,4 +60,4 @@ More information can be found in the documentation herein.
 ---
 
 
-Last Updated: 27 April 2026 (2026.04.27).
+Last Updated: 9 December 2026 (2026.12.09).
